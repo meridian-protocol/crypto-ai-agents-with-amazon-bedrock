@@ -55,6 +55,7 @@ export class CryptoAIAgentSupervisorStack extends cdk.Stack {
       getCryptoPrice - get the price of a cryptocurrency token
       investAdviceMetric - get investment advice
       getWalletAddress - get your own wallet's address
+      callPaidHttp - call a paid x402 endpoint and auto-pay
       `,
     });
     
@@ -78,6 +79,9 @@ export class CryptoAIAgentSupervisorStack extends cdk.Stack {
       COINGECKO_API_KEY: config.coinGeckoAPIKey,
       ...(config.unstoppableDomainsAddress && {
         UNSTOPPABLE_DOMAINS_ADDRESS: config.unstoppableDomainsAddress
+      }),
+      ...(config.signerUrl && {
+        SIGNER_URL: config.signerUrl
       }),
     };
 
@@ -187,6 +191,32 @@ export class CryptoAIAgentSupervisorStack extends cdk.Stack {
             "description": "This function is used to get the agent's wallet address",
             "name": "getWalletAddress",
             "parameters": {}
+          },
+          {
+            "description": "Call an x402-protected HTTP endpoint and pay automatically",
+            "name": "callPaidHttp",
+            "parameters": {
+              "url": {
+                "type": "string",
+                "description": "Full URL to call (https://...)",
+                "required": true
+              },
+              "method": {
+                "type": "string",
+                "description": "HTTP method (GET, POST, etc)",
+                "required": false
+              },
+              "headers": {
+                "type": "string",
+                "description": "Optional request headers JSON string",
+                "required": false
+              },
+              "body": {
+                "type": "string",
+                "description": "Optional request body (stringified JSON if needed)",
+                "required": false
+              }
+            }
           }]
         }
       });

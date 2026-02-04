@@ -22,6 +22,7 @@ export interface EnvironmentConfig {
     coinGeckoAPIKey: string;
     blockchainRPCURL: string | null;
     unstoppableDomainsAddress: string | null;
+    signerUrl: string | null;
 }
 
 export function getConfig(): EnvironmentConfig {
@@ -38,6 +39,7 @@ export function getConfig(): EnvironmentConfig {
       overlapPercentage:  parseInt(getRequiredEnvVar('OVERLAP_PERCENTAGE') || '20', 10),
       coinGeckoAPIKey: getRequiredEnvVar('COINGECKO_API_KEY'),
       blockchainRPCURL: process.env.BLOCKCHAIN_RPC_URL || null,
-      unstoppableDomainsAddress: process.env.UNSTOPPABLE_DOMAINS_ADDRESS || null
+      unstoppableDomainsAddress: process.env.UNSTOPPABLE_DOMAINS_ADDRESS || null,
+      signerUrl: process.env.SIGNER_URL || null
     };
 }

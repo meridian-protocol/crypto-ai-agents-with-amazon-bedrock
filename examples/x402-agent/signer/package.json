@@ -1,0 +1,10 @@
+{
+  "name": "x402-kms-signer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "dependencies": {
+    "@aws-sdk/client-kms": "^3.637.0",
+    "viem": "^2.21.0"
+  }
+}

@@ -1,5 +1,6 @@
 *.js
 !jest.config.js
+!examples/x402-agent/signer/index.js
 *.d.ts
 node_modules
 
